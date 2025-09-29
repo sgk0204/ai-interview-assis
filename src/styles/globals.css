@@ -1,0 +1,598 @@
+/* Global Styles for AI Interview Assistant */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #f0f2f5;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
+
+/* App Layout */
+.App {
+  min-height: 100vh;
+}
+
+.main-layout {
+  min-height: 100vh;
+}
+
+.app-header {
+  background: linear-gradient(135deg, #1890ff 0%, #40a9ff 100%);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.app-title {
+  color: white;
+  margin: 0;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.company-name {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 14px;
+}
+
+.app-content {
+  padding: 24px;
+  min-height: calc(100vh - 64px);
+}
+
+.content-container {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.main-tabs .ant-tabs-tab {
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.main-tabs .ant-tabs-tab-disabled {
+  color: #bfbfbf;
+  cursor: not-allowed;
+}
+
+/* Loading States */
+.loading-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 200px;
+}
+
+.loading-spinner {
+  text-align: center;
+}
+
+/* Error Boundary */
+.error-boundary {
+  padding: 50px;
+  text-align: center;
+}
+
+/* Interviewee Tab Styles */
+.interviewee-tab {
+  padding: 0;
+}
+
+.progress-card {
+  position: sticky;
+  top: 24px;
+}
+
+.main-content {
+  min-height: 400px;
+}
+
+/* Resume Upload */
+.resume-upload-card {
+  margin-bottom: 24px;
+}
+
+.upload-header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.upload-area {
+  margin: 24px 0;
+}
+
+.resume-dragger {
+  padding: 40px 20px;
+  border: 2px dashed #d9d9d9;
+  border-radius: 8px;
+  transition: all 0.3s;
+}
+
+.resume-dragger:hover {
+  border-color: #40a9ff;
+}
+
+.resume-dragger.ant-upload-drag-hover {
+  border-color: #1890ff;
+  background-color: #f0f9ff;
+}
+
+.upload-success {
+  padding: 20px;
+  text-align: center;
+}
+
+.upload-guidelines {
+  margin-top: 24px;
+  padding: 16px;
+  background: #f6f8fa;
+  border-radius: 6px;
+}
+
+.upload-guidelines ul {
+  margin: 8px 0 0 16px;
+  padding: 0;
+}
+
+.upload-guidelines li {
+  margin-bottom: 4px;
+  color: #666;
+}
+
+/* Candidate Info Form */
+.candidate-info-card {
+  margin-bottom: 24px;
+}
+
+.form-header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.missing-fields-alert {
+  margin-bottom: 24px;
+}
+
+.candidate-form .ant-form-item {
+  margin-bottom: 20px;
+}
+
+.form-actions {
+  text-align: center;
+  margin-top: 32px;
+}
+
+.continue-button {
+  min-width: 200px;
+  height: 44px;
+  font-size: 16px;
+}
+
+.resume-preview {
+  margin-top: 24px;
+  padding: 16px;
+  background: #f9f9f9;
+  border-radius: 6px;
+}
+
+.resume-text {
+  max-height: 100px;
+  overflow: hidden;
+  line-height: 1.6;
+}
+
+/* Chat Interface */
+.chat-interface {
+  height: calc(100vh - 200px);
+  display: flex;
+  flex-direction: column;
+}
+
+.chat-card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.chat-card .ant-card-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+}
+
+.chat-header {
+  border-bottom: 1px solid #f0f0f0;
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+}
+
+.header-content {
+  width: 100%;
+  justify-content: space-between;
+}
+
+.chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px 8px;
+  margin: 0 -8px;
+  max-height: 500px;
+}
+
+.chat-message {
+  display: flex;
+  margin-bottom: 16px;
+  align-items: flex-start;
+}
+
+.chat-message.bot {
+  justify-content: flex-start;
+}
+
+.chat-message.user {
+  justify-content: flex-end;
+}
+
+.message-avatar {
+  margin: 0 8px;
+  order: 1;
+}
+
+.chat-message.user .message-avatar {
+  order: 3;
+}
+
+.message-content {
+  max-width: 70%;
+  order: 2;
+}
+
+.message-bubble {
+  padding: 12px 16px;
+  border-radius: 12px;
+  word-wrap: break-word;
+  line-height: 1.5;
+}
+
+.chat-message.bot .message-bubble {
+  background: #f0f0f0;
+  border-bottom-left-radius: 4px;
+  margin-right: 8px;
+}
+
+.chat-message.user .message-bubble {
+  background: #1890ff;
+  color: white;
+  border-bottom-right-radius: 4px;
+  margin-left: 8px;
+}
+
+.message-time {
+  font-size: 11px;
+  margin-top: 4px;
+  display: block;
+}
+
+.chat-message.bot .message-time {
+  text-align: left;
+  margin-left: 8px;
+}
+
+.chat-message.user .message-time {
+  text-align: right;
+  margin-right: 8px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.chat-input {
+  border-top: 1px solid #f0f0f0;
+  padding-top: 16px;
+  margin-top: 16px;
+}
+
+.start-interview {
+  text-align: center;
+  padding: 20px;
+}
+
+/* Timer Component */
+.timer-component {
+  display: flex;
+  align-items: center;
+  padding: 8px 16px;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 20px;
+  border: 1px solid #e8e8e8;
+}
+
+.timer-display {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-left: 8px;
+}
+
+/* Progress Indicator */
+.progress-indicator {
+  position: sticky;
+  top: 100px;
+}
+
+.progress-card .ant-card-body {
+  padding: 16px;
+}
+
+.progress-header {
+  margin-bottom: 16px;
+}
+
+.question-progress {
+  margin-bottom: 16px;
+}
+
+.current-question-info {
+  margin-bottom: 16px;
+}
+
+.timer-info {
+  margin-bottom: 16px;
+}
+
+.interview-stats {
+  font-size: 12px;
+}
+
+/* Completion Card */
+.completion-card {
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.completion-content h2 {
+  color: #52c41a;
+  margin-bottom: 16px;
+}
+
+/* Interviewer Tab Styles */
+.interviewer-tab {
+  padding: 0;
+}
+
+/* Candidates List */
+.candidates-list-card .ant-table-tbody > tr:hover {
+  cursor: pointer;
+}
+
+.candidates-list-card .ant-table-tbody > tr.ant-table-row-selected {
+  background-color: #e6f7ff;
+}
+
+/* Candidate Details */
+.candidate-details-card {
+  position: sticky;
+  top: 24px;
+  max-height: calc(100vh - 100px);
+  overflow-y: auto;
+}
+
+.performance-summary {
+  margin: 16px 0;
+}
+
+.ai-summary {
+  margin: 16px 0;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .app-content {
+    padding: 16px;
+  }
+  
+  .content-container {
+    padding: 0;
+  }
+  
+  .header-content {
+    padding: 0 16px;
+  }
+  
+  .app-title {
+    font-size: 20px;
+  }
+  
+  .chat-messages {
+    max-height: 400px;
+  }
+  
+  .message-content {
+    max-width: 85%;
+  }
+  
+  .progress-card {
+    position: static;
+  }
+  
+  .candidate-details-card {
+    position: static;
+    max-height: none;
+  }
+}
+
+@media (max-width: 576px) {
+  .app-content {
+    padding: 12px;
+  }
+  
+  .main-tabs .ant-tabs-tab {
+    font-size: 14px;
+    padding: 8px 12px;
+  }
+  
+  .continue-button {
+    min-width: 150px;
+    height: 40px;
+    font-size: 14px;
+  }
+  
+  .chat-interface {
+    height: calc(100vh - 150px);
+  }
+}
+
+/* Custom Scrollbar */
+.chat-messages::-webkit-scrollbar {
+  width: 6px;
+}
+
+.chat-messages::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 3px;
+}
+
+.chat-messages::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 3px;
+}
+
+.chat-messages::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
+
+/* Animation Classes */
+.fade-in {
+  animation: fadeIn 0.3s ease-in;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.slide-in-right {
+  animation: slideInRight 0.3s ease-out;
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Utility Classes */
+.text-center {
+  text-align: center;
+}
+
+.text-left {
+  text-align: left;
+}
+
+.text-right {
+  text-align: right;
+}
+
+.mt-16 {
+  margin-top: 16px;
+}
+
+.mb-16 {
+  margin-bottom: 16px;
+}
+
+.p-16 {
+  padding: 16px;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.relative {
+  position: relative;
+}
+
+.absolute {
+  position: absolute;
+}
+
+.sticky {
+  position: sticky;
+}
+
+/* Dark Mode Support (Optional) */
+@media (prefers-color-scheme: dark) {
+  body {
+    background-color: #141414;
+    color: #fff;
+  }
+  
+  .app-header {
+    background: linear-gradient(135deg, #1f1f1f 0%, #2f2f2f 100%);
+  }
+  
+  .upload-guidelines {
+    background: #262626;
+  }
+  
+  .resume-preview {
+    background: #262626;
+  }
+}
+
+/* Print Styles */
+@media print {
+  .app-header,
+  .main-tabs,
+  .chat-input,
+  .ant-btn {
+    display: none !important;
+  }
+  
+  .chat-messages {
+    max-height: none;
+    overflow: visible;
+  }
+  
+  .candidate-details-card {
+    position: static;
+    max-height: none;
+  }
+}
